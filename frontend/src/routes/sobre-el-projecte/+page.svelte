@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { SITE_NAME, SITE_URL } from "#lib/constants.js";
+  import { SITE_NAME, SITE_URL, SUPPORT_URL } from "#lib/constants.js";
 
   const title = `Sobre l'arxiu · ${SITE_NAME}`;
   const description =
@@ -56,7 +56,7 @@
       </p>
 
       <a
-        href="https://buymeacoffee.com/arxiuenguardia"
+        href={SUPPORT_URL}
         target="_blank"
         rel="noopener noreferrer"
         class="mt-4 inline-flex h-7.5 items-center gap-1.5 rounded-sm border border-rule bg-paper-2 px-3 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-2 transition-colors hover:border-ink hover:text-ink"
