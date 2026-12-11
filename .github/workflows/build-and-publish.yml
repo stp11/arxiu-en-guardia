@@ -51,11 +51,18 @@ jobs:
     runs-on: ubuntu-latest
     needs: publish
     environment: production
+    permissions:
+      contents: read
+      # Lets the job ask GitHub for a signed token, which Tailscale accepts
+      # in place of a secret (workload identity federation).
+      id-token: write
     steps:
+      # Not secrets: the token only works for this repo's production
+      # environment on main, which the Tailscale credential checks.
       - uses: tailscale/github-action@v4.4.0
         with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          oauth-client-id: ${{ vars.TS_CLIENT_ID }}
+          audience: ${{ vars.TS_AUDIENCE }}
           tags: tag:ci
       # The webhook only deploys for what looks like a push to main, and
       # answers anything else with a redirect, which curl doesn't fail on.
