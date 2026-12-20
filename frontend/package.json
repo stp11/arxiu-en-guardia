@@ -30,7 +30,7 @@
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
-    "@trivago/prettier-plugin-sort-imports": "^6.1.2",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
     "@types/node": "^26",
     "bits-ui": "^2.24.0",
     "clsx": "^2.1.1",
