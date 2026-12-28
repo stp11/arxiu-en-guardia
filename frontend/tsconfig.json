@@ -24,7 +24,8 @@
     "moduleDetection": "force"
   },
   "include": ["./src/**/*.ts", "./src/**/*.js", "./src/**/*.svelte"],
-  "exclude": ["./src/client/**"]
+  "exclude": ["./src/client/**"],
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }]
 
   // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
   // except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
